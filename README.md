@@ -14,7 +14,7 @@ The original single-page site has grown into a four-page website with a redesign
 
 ## Deploy
 
-1. Deploy the approved [release tag](https://github.com/ekumahost/nectarliquid-production-website/tree/v2.0.1) directly from GitHub. For a manual upload, extract the release archive and publish the contents of the folder that contains `index.html`.
+1. Deploy the approved [release tag](https://github.com/ekumahost/nectarliquid-production-website/tree/v2.0.2) directly from GitHub. For a manual upload, extract the release archive and publish the contents of the folder that contains `index.html`.
 2. Leave the build command empty. Set the publish directory to the repository root (`.`) and serve it at the domain root over HTTPS. Preserve the folder structure and keep `.git` and `README.md` outside the public files.
 3. Serve `index.html` at `/`. Keep `/agents.html` and `/brand-kit.html` accessible. For unknown URLs, serve `404.html` with HTTP status `404`.
 4. Apply the security and caching rules in `_headers`. If your host ignores this file, configure those rules on the server or CDN. Include the `?v=` version in cache keys and serve `.webm` files as `video/webm` from the same domain.
