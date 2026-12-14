@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /design/
+Disallow: /.tools/
+Disallow: /experiments/
+Disallow: /components/
+
+Sitemap: https://nectarliquid.com/sitemap.xml

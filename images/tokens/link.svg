@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+<title>LINK</title><!-- Symbol source portions: MIT License
+
+Copyright (c) 2024 0xa3k5
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. -->
+<!-- Flat circular token: no perspective, bevel, embossing, shadow or filter. Source details: design/token-art-provenance.md. -->
+<circle cx="128" cy="128" r="92" fill="#087a53" fill-opacity="1"/>
+<g fill="#effff7" transform="translate(128 128) scale(5.583333333333333) translate(-12.0 -12.0)"><path d="M12.0008 3L19.2338 7.33262V16.1011L10.9674 21V19.7652L4.78416 16.0691L4.7666 7.38429L12.0008 3ZM12.0096 17.9808L17.1672 14.9263V8.50541L12.0008 5.41377L6.83423 8.5457V14.8953L12.0096 17.9808Z" />
+</g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+<title>SOL</title><!-- Symbol source portions: MIT License
+
+Copyright (c) 2024 0xa3k5
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. -->
+<!-- Flat circular token: no perspective, bevel, embossing, shadow or filter. Source details: design/token-art-provenance.md. -->
+<circle cx="128" cy="128" r="92" fill="#087a53" fill-opacity="1"/>
+<g fill="#effff7" transform="translate(128 128) scale(5.583333333333333) translate(-12.0 -12.0)"><path d="M18.4126 7.90148C18.3001 8.00274 18.1539 8.0646 18.002 8.0646H3.57988C3.06801 8.0646 2.80928 7.47962 3.16364 7.13651L5.5317 4.85282C5.6442 4.74595 5.79045 4.68408 5.94231 4.68408H20.4207C20.9382 4.68408 21.1913 5.27469 20.8313 5.61779L18.4126 7.90148Z" />
+<path d="M18.4126 19.1584C18.3001 19.2596 18.1539 19.3159 18.002 19.3159H3.57988C3.06801 19.3159 2.80928 18.7364 3.16364 18.3933L5.5317 16.104C5.6442 15.9972 5.79045 15.9409 5.94231 15.9409H20.4207C20.9382 15.9409 21.1913 16.5258 20.8313 16.8691L18.4126 19.1584Z" />
+<path d="M18.4126 10.4734C18.3001 10.3722 18.1539 10.3159 18.002 10.3159H3.57988C3.06801 10.3159 2.80928 10.8952 3.16364 11.2384L5.5317 13.5277C5.6442 13.6289 5.79045 13.6907 5.94231 13.6907H20.4207C20.9382 13.6907 21.1913 13.1058 20.8313 12.7627L18.4126 10.4734Z" />
+</g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+<title>PUMP</title>
+<!-- Flat circular token: no perspective, bevel, embossing, shadow or filter. Source details: design/token-art-provenance.md. -->
+<circle cx="128" cy="128" r="92" fill="#087a53" fill-opacity="1"/>
+<g fill="#effff7" transform="translate(128 128) scale(5.583333333333333) translate(-12.0 -12.0)"><g transform="translate(12 12) rotate(43)"><path fill-rule="evenodd" d="M0-11.5A5.5 5.5 0 0 1 5.5-6V6A5.5 5.5 0 0 1-5.5 6V-6A5.5 5.5 0 0 1 0-11.5ZM-3.8-.8H3.8V-6A3.8 3.8 0 0 0-3.8-6Z"/></g></g>
+</svg>

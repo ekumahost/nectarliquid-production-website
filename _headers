@@ -1,0 +1,48 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'; worker-src 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+
+/js/zevo-script.min.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/zevo-site.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/zevo-404.min.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/css/zevo-404.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# A short browser freshness window lets prefetched public documents be reused.
+# Content-versioned CSS/JS/font URLs still identify the assets for each build.
+/
+  Cache-Control: public, max-age=60, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=60, must-revalidate
+
+/agents
+  Cache-Control: public, max-age=60, must-revalidate
+
+/agents.html
+  Cache-Control: public, max-age=60, must-revalidate
+
+/brand-kit
+  Cache-Control: public, max-age=60, must-revalidate
+
+/brand-kit.html
+  Cache-Control: public, max-age=60, must-revalidate
+
+/images/*
+  Cache-Control: public, max-age=60, must-revalidate
+
+/videos/*
+  Cache-Control: public, max-age=60, must-revalidate

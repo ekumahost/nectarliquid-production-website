@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<!--
+  __  __    _    ____  _____   ______   __  ______ _______     ______
+ |  \/  |  / \  |  _ \| ____| | __ ) \ / / |___  /| ____\ \   / / __ \
+ | |\/| | / _ \ | | | |  _|   |  _ \\ V /     / / |  _|  \ \ / / |  | |
+ | |  | |/ ___ \| |_| | |___  | |_) || |     / /__| |___  \ V /| |__| |
+ |_|  |_/_/   \_\____/|_____| |____/ |_|    /_____|_____|  \_/  \____/
+
+  Zevo is a digital product studio creating high-end websites, web apps,
+  digital experiences, brands, motion, and development.
+-->
+<html lang="en" data-wf-page="68c02d14ee9c3b34934e90aa" data-wf-site="68c02d12ee9c3b34934e8f84">
+<head>
+  <meta charset="utf-8">
+  <style id="nectar-loader-critical">html,body{margin:0;background:#0c0c0c}body{opacity:1}.site-loader{position:fixed;inset:0;z-index:30000;background:#0c0c0c;color:#e6fff6;overflow:hidden}.site-loader[hidden]{display:none}.site-loader-frame{height:100%;box-sizing:border-box;padding:4vw;display:flex;flex-direction:column}.site-loader-logo{width:156px;height:auto}.site-loader-bottom{margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}.site-loader-number{font-size:clamp(112px,19vw,360px);line-height:1}.site-loader-percent{font-size:.27em}.site-loader-track{grid-column:1/-1;height:2px;background:#e6fff62b}
+/* Bootstrap decides whether this navigation needs the loader before either surface is painted. */
+.site-loader{visibility:hidden}html[data-loader-state] .site-loader{visibility:visible}html:not([data-loader-state]) .page_wrapper{visibility:hidden}
+html:not([data-loader-state]),html:not([data-loader-state]) body{background:#0c0c0c!important}
+/* Stage the whole entrance before GSAP takes over, including the header and
+   illustration. Otherwise the final pose can flash before the first tween. */
+@media (prefers-reduced-motion:no-preference) {
+  html[data-loader-motion="pending"] .main_nav,
+  html[data-loader-motion="pending"] .v2-dark-hero :is(.v2-hero-scene,.v2-hero-copy,.orbit-facts,.agent-hero-facts,.v3-hero-actions,.agent-hero-actions){visibility:hidden}
+}
+/* A short internal reveal. The new hero is live behind the moving layer.
+   Direct visits and refreshes keep the separate numbered loader. */
+@view-transition{navigation:auto}
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){opacity:0}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-nav-wipe]::after{
+    content:"";position:fixed;inset:0;z-index:30001;touch-action:none;
+    background:radial-gradient(85% 75% at 65% 100%,#0c3d30,transparent),#0c0c0c;
+  }
+  html[data-nav-wipe]::view-transition-old(root){opacity:1;z-index:1}
+  html[data-nav-wipe="waiting"]::view-transition-old(root){animation:nectar-hold 2s linear both}
+  /* Only one layer paints the reveal. With a snapshot, keep the underlying
+     page live right up to the feathered edge. Otherwise use the dark cover. */
+  html[data-nav-wipe]:active-view-transition::after{background:none}
+  /* GSAP drives the radius from the same frame as the hero. The CSS hold
+     keeps the snapshot alive and bounds cleanup if the ticker stops. */
+  html[data-nav-wipe="opening"]{--nectar-reveal:nectar-fade .5s ease-out both}
+  html[data-nav-ripple][data-nav-wipe="opening"]{
+    --nectar-reveal:nectar-unveil 4s linear both;
+    --nectar-mask:radial-gradient(circle farthest-corner at var(--nectar-origin-x,50%) var(--nectar-origin-y,50%),
+      transparent calc(var(--nectar-radius) - 14%),#000 var(--nectar-radius));
+  }
+  html[data-nav-ripple] body{--nectar-mask:none;--nectar-radius:0%}
+  /* Separate rules keep the cover working without view-transition selectors. */
+  html[data-nav-wipe="opening"]::after{
+    mask-image:var(--nectar-mask,none);animation:var(--nectar-reveal);
+  }
+  /* The outgoing snapshot already carries the mask in a native transition. */
+  html[data-nav-wipe="opening"]:active-view-transition::after{mask-image:none}
+  html[data-nav-wipe="opening"]::view-transition-old(root){
+    mask-image:var(--nectar-mask,none);animation:var(--nectar-reveal);
+  }
+}
+@keyframes nectar-hold{from,to{opacity:1}}
+@keyframes nectar-fade{from{opacity:1}to{opacity:0}}
+@keyframes nectar-unveil{from,to{opacity:1}}</style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Agent Trading | Nectarliquid</title>
+  <link rel="preload" href="/images/agents/emerald-trail-opening.png" as="image" fetchpriority="high" media="(prefers-reduced-motion: no-preference)">
+  <link rel="preload" href="/images/agents/emerald-trail-fallback.png" as="image" fetchpriority="high" media="(prefers-reduced-motion: reduce)">
+  <meta content="Explore super intelligent agent trading on Nectarliquid. Build strategies with your own model, test in paper mode, and define execution permissions and risk limits." name="description">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://nectarliquid.com/agents.html">
+  <meta content="Agent Trading | Nectarliquid" property="og:title">
+  <meta content="Explore super intelligent agent trading on Nectarliquid. Build strategies with your own model, test in paper mode, and define execution permissions and risk limits." property="og:description">
+  <meta content="https://nectarliquid.com/images/social/nectarliquid-share.jpg?v=ee56df6da4e4" property="og:image">
+  <meta content="image/jpeg" property="og:image:type">
+  <meta content="1200" property="og:image:width">
+  <meta content="630" property="og:image:height">
+  <meta content="Nectarliquid dark logo at the lower left of a bright green flowing background" property="og:image:alt">
+  <meta content="https://nectarliquid.com/agents.html" property="og:url">
+  <meta content="Nectarliquid" property="og:site_name">
+  <meta content="en_US" property="og:locale">
+  <meta content="Agent Trading | Nectarliquid" property="twitter:title">
+  <meta content="Explore super intelligent agent trading on Nectarliquid. Build strategies with your own model, test in paper mode, and define execution permissions and risk limits." property="twitter:description">
+  <meta content="https://nectarliquid.com/images/social/nectarliquid-share.jpg?v=ee56df6da4e4" property="twitter:image">
+  <meta content="Nectarliquid dark logo at the lower left of a bright green flowing background" property="twitter:image:alt">
+  <meta property="og:type" content="website">
+  <meta content="summary_large_image" name="twitter:card">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta name="theme-color" content="#0c0c0c">
+  <link rel="preload" href="fonts/id-light.woff2?v=215d85a66c70" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/host-regular.woff2?v=7736b1b432c0" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/zevo-site.css?v=efcc12fbbb65">
+
+  <link href="images/favicon.png" rel="shortcut icon" type="image/x-icon">
+  <link href="images/apple-touch-icon.png" rel="apple-touch-icon">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://nectarliquid.com/#organization",
+        "name": "Nectarliquid",
+        "url": "https://nectarliquid.com/",
+        "logo": "https://nectarliquid.com/images/brand/nectarliquid-logo-dark.svg",
+        "sameAs": [
+          "https://x.com/NectarLiquid",
+          "https://t.me/nectarliquid",
+          "https://www.linkedin.com/company/nectarliquid/",
+          "https://discord.gg/xqBAc8c5Ts"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://nectarliquid.com/#website",
+        "url": "https://nectarliquid.com/",
+        "name": "Nectarliquid",
+        "publisher": { "@id": "https://nectarliquid.com/#organization" },
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+  <noscript><style>body{opacity:1}.site-loader{display:none!important}.page_wrapper{visibility:visible!important}</style></noscript>
+
+  <script defer blocking="render" src="js/zevo-script.min.js?v=0023292bcfc8"></script>
+</head>
+<body class="body" data-page="agents" data-agent-layout="orbit">
+<section class="site-loader" id="site-loader" role="dialog" aria-modal="true" aria-labelledby="loader-label" tabindex="-1">
+        <svg class="site-loader-wave" viewBox="0 0 1000 1000" preserveAspectRatio="none" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="nectar-wave-edge" d="M-50 1000 H1050 V-50 H-50 Z"/>
+            <clipPath id="nectar-wave-clip" clipPathUnits="objectBoundingBox">
+              <use href="#nectar-wave-edge" transform="scale(.001)"/>
+            </clipPath>
+            <linearGradient id="nectar-wave-glint" x1="0" x2="1">
+              <stop stop-color="#00ec97" stop-opacity=".08"/>
+              <stop offset=".35" stop-color="#e6fff6" stop-opacity=".78"/>
+              <stop offset=".72" stop-color="#00ec97" stop-opacity=".32"/>
+              <stop offset="1" stop-color="#e6fff6" stop-opacity=".12"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#nectar-wave-glint)">
+            <use href="#nectar-wave-edge" stroke-width="42" opacity=".16"/>
+            <use href="#nectar-wave-edge" stroke-width="3"/>
+          </g>
+        </svg>
+        <div class="site-loader-frame">
+          <img class="site-loader-logo" src="images/brand/nectarliquid-logo-light.svg" width="600" height="112" alt="Nectarliquid" fetchpriority="high">
+          <div class="site-loader-bottom">
+            <div class="site-loader-copy">
+              <p id="loader-label" class="site-loader-label" role="status" aria-live="polite">Getting ready to trade.</p>
+            </div>
+            <div class="site-loader-number" aria-hidden="true"><span data-loader-number>0</span><span class="site-loader-percent">%</span></div>
+            <div class="site-loader-track" role="progressbar" aria-label="Page loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+          </div>
+        </div>
+      </section>
+  <div class="page_wrapper">
+    <a class="site-skip-link" href="#main-content">Skip to content</a>
+    <div class="page_wrapper_continer">
+      <div data-animation="default" class="navbar w-nav" data-easing2="ease-out" data-wf-target="[[[&quot;68c02d14ee9c3b34934e90aa&quot;,&quot;672b577f-471c-69f3-bb25-e92df094096f&quot;],[]]]" data-easing="ease-in" data-collapse="all" data-w-id="672b577f-471c-69f3-bb25-e92df094096f" role="banner" data-no-scroll="1" data-duration="400" data-doc-height="1">
+        <div class="site-announcement">
+          <a class="site-announcement-link" href="agents.html">
+            <span class="tag_wrapper"><span class="ann_copy" data-i18n="announcement">Announcement</span></span>
+            <span class="site-announcement-message" data-i18n="testnet_open">Agent trading is now live on the Nectarliquid Testnet.</span>
+          </a>
+          <button class="site-announcement-close" type="button" aria-label="Dismiss announcement"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="container nav w-container">
+          <div class="w-layout-hflex main_nav">
+            <a href="/" class="brand w-nav-brand" aria-label="Nectarliquid home"><svg class="image-2 nav-logo" aria-hidden="true" focusable="false" width="600" height="112" viewBox="0 0 600 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path class="nav-mark" d="M46.535 35.5051C35.0101 -5.5424 5.29793 36.1007 6.01886 78.3603C6.73978 120.62 25.1897 110.829 28.0607 74.8975C30.9317 38.9656 39.9068 34.3714 45.8593 53.3956C54.8843 82.2432 51.7671 54.1329 46.535 35.5051Z" fill="url(#nav-paint0_linear_1693_86)"/>
+<g style="mix-blend-mode:soft-light">
+<path class="nav-mark" d="M34.0483 27.6793C26.0445 27.2446 18.8806 35.5263 13.8179 43.6541C10.3737 49.1823 7.9859 56.1088 6.92038 63.7949C6.26116 68.5538 5.93516 73.4489 6.01929 78.3531C6.74021 120.613 25.1901 110.822 28.0611 74.8903C30.9322 38.9585 39.9073 34.3642 45.8597 53.3884C47.3485 58.1431 48.5033 61.3383 49.3756 63.2973C47.4702 47.5843 43.2542 28.1787 34.051 27.674L34.0483 27.6793Z" fill="url(#nav-paint1_linear_1693_86)"/>
+</g>
+<path class="nav-mark" d="M40.7994 83.1416C54.1874 131.85 115.019 87.1809 121.265 38.312C127.511 -10.557 92.6045 -1.36927 81.0323 39.7829C69.46 80.9351 52.5096 85.2101 45.2065 62.5655C34.1342 28.2279 34.7202 61.0371 40.7994 83.1416Z" fill="url(#nav-paint2_linear_1693_86)"/>
+<g style="mix-blend-mode:soft-light">
+<path class="nav-mark" d="M61.8433 93.605C76.1506 95.0242 90.5038 86.2847 101.053 77.4819C108.23 71.4947 113.758 63.7722 117.044 55.0212C119.078 49.6028 120.538 43.9891 121.262 38.3178C127.508 -10.5511 92.6011 -1.36341 81.0288 39.7888C69.4566 80.941 52.5062 85.2159 45.2031 62.5713C43.3759 56.9116 41.8705 53.0906 40.6523 50.729C41.2729 69.0872 45.387 91.9731 61.8375 93.6107L61.8433 93.605Z" fill="url(#nav-paint3_linear_1693_86)"/>
+</g>
+<path class="nav-wordmark" d="M145.123 86V26.9233H154.407L183.692 70.8933V26.9233H192.975V86H183.692L154.407 42.1145V86H145.123ZM221.788 87.0127C217.625 87.0127 213.94 86.1125 210.733 84.3121C207.582 82.4554 205.078 79.8954 203.221 76.6321C201.421 73.3688 200.521 69.5711 200.521 65.2388C200.521 60.9065 201.421 57.0806 203.221 53.761C205.022 50.3852 207.525 47.769 210.733 45.9123C213.94 44.0556 217.653 43.1272 221.873 43.1272C225.98 43.1272 229.553 44.0274 232.591 45.8279C235.685 47.6283 238.077 50.0476 239.764 53.0859C241.452 56.1241 242.296 59.528 242.296 63.2977C242.296 63.8603 242.296 64.4792 242.296 65.1544C242.296 65.7733 242.24 66.4766 242.128 67.2643H207.357V61.019H233.013C232.844 57.8683 231.691 55.3645 229.553 53.5078C227.471 51.6511 224.911 50.7228 221.873 50.7228C219.678 50.7228 217.653 51.2292 215.796 52.2419C213.94 53.1984 212.449 54.6331 211.323 56.5461C210.198 58.4028 209.635 60.794 209.635 63.7197V66.0827C209.635 68.8959 210.198 71.3152 211.323 73.3407C212.449 75.3099 213.911 76.8009 215.712 77.8137C217.569 78.8264 219.594 79.3328 221.788 79.3328C224.264 79.3328 226.346 78.7701 228.034 77.6449C229.721 76.5196 230.959 75.0005 231.747 73.0875H241.115C240.383 75.7319 239.117 78.1231 237.317 80.2611C235.573 82.3429 233.379 84.0026 230.734 85.2404C228.146 86.422 225.164 87.0127 221.788 87.0127ZM268.935 87.0127C264.771 87.0127 261.058 86.0844 257.795 84.2277C254.588 82.371 252.056 79.811 250.199 76.5477C248.342 73.2282 247.414 69.4023 247.414 65.07C247.414 60.7377 248.342 56.9399 250.199 53.6766C252.056 50.3571 254.588 47.769 257.795 45.9123C261.058 44.0556 264.771 43.1272 268.935 43.1272C274.111 43.1272 278.472 44.4775 282.016 47.1782C285.561 49.8788 287.811 53.5641 288.768 58.234H279.147C278.584 55.9834 277.374 54.2393 275.518 53.0015C273.661 51.7074 271.439 51.0604 268.85 51.0604C266.769 51.0604 264.8 51.623 262.943 52.7483C261.142 53.8173 259.68 55.3927 258.554 57.4744C257.485 59.4999 256.951 62.0318 256.951 65.07C256.951 68.0519 257.485 70.6119 258.554 72.7499C259.68 74.8317 261.142 76.4071 262.943 77.4761C264.8 78.5451 266.769 79.0796 268.85 79.0796C271.439 79.0796 273.661 78.4607 275.518 77.2229C277.374 75.9851 278.584 74.2128 279.147 71.906H288.768C287.868 76.4071 285.617 80.0642 282.016 82.8774C278.472 85.6343 274.111 87.0127 268.935 87.0127ZM310.465 86C307.876 86 305.682 85.6906 303.882 85.0717C302.081 84.4528 300.731 83.2712 299.831 81.5271C298.931 79.7829 298.48 77.251 298.48 73.9315V51.9887H291.307V44.14H298.48V33.4218H307.764V44.14H318.989V51.9887H307.764V72.6656C307.764 74.2972 307.905 75.5069 308.186 76.2945C308.524 77.026 309.086 77.5042 309.874 77.7293C310.718 77.9543 311.927 78.0668 313.503 78.0668H318.567V86H310.465ZM337.456 87.0127C334.193 87.0127 331.408 86.4501 329.101 85.3248C326.85 84.1433 325.134 82.5961 323.953 80.6831C322.827 78.7701 322.265 76.6884 322.265 74.4379C322.265 69.993 323.868 66.561 327.075 64.1416C330.282 61.7223 334.502 60.5126 339.735 60.5126C342.098 60.5126 344.208 60.7096 346.064 61.1034C347.921 61.441 349.44 61.8067 350.622 62.2005V60.2595C350.622 56.9962 349.721 54.5768 347.921 53.0015C346.177 51.4261 343.842 50.6384 340.916 50.6384C338.722 50.6384 336.781 51.0885 335.093 51.9887C333.405 52.8889 332.336 54.4643 331.886 56.7149H322.94C323.278 53.6766 324.29 51.1729 325.978 49.2037C327.722 47.1782 329.888 45.6591 332.477 44.6463C335.065 43.6336 337.878 43.1272 340.916 43.1272C346.993 43.1272 351.662 44.6463 354.926 47.6846C358.245 50.7228 359.905 54.9144 359.905 60.2595V71.2308C359.905 73.3688 360.018 74.9161 360.243 75.8726C360.524 76.8291 360.946 77.4479 361.509 77.7293C362.127 77.9543 362.943 78.0668 363.956 78.0668H364.378V86H362.352C359.539 86 357.176 85.578 355.263 84.7341C353.407 83.8901 352.113 82.2022 351.381 79.6704C350.031 81.7521 348.202 83.4963 345.895 84.9029C343.589 86.3094 340.775 87.0127 337.456 87.0127ZM339.313 79.7548C341.451 79.7548 343.279 79.2484 344.798 78.2356C346.317 77.1666 347.527 75.7882 348.427 74.1003C349.384 72.3561 349.975 70.4994 350.2 68.5302C348.962 68.1926 347.499 67.855 345.811 67.5174C344.123 67.1799 342.407 67.0111 340.663 67.0111C337.681 67.0111 335.43 67.63 333.911 68.8678C332.392 70.1056 331.633 71.7372 331.633 73.7627C331.633 75.5069 332.308 76.9416 333.658 78.0668C335.008 79.1921 336.893 79.7548 339.313 79.7548ZM371.252 86V44.14H380.536V50.6384C381.548 48.5004 382.899 46.8406 384.587 45.6591C386.275 44.4213 388.244 43.8024 390.494 43.8024H396.318V52.1575H389.566C387.653 52.1575 386.021 52.692 384.671 53.761C383.321 54.7738 382.28 56.3773 381.548 58.5715C380.873 60.7658 380.536 63.5509 380.536 66.9267V86H371.252ZM403.479 86V25.2354H412.763V86H403.479ZM421.364 86V44.14H430.647V86H421.364ZM421.111 36.7132V26.6702H430.985V36.7132H421.111ZM472.331 104.567V79.586C471.037 81.4989 469.209 83.215 466.846 84.7341C464.483 86.2532 461.473 87.0127 457.815 87.0127C453.821 87.0127 450.248 86.0563 447.097 84.1433C444.003 82.2303 441.555 79.6141 439.755 76.2945C438.011 72.9187 437.139 69.1491 437.139 64.9856C437.139 60.7658 438.011 57.0243 439.755 53.761C441.555 50.4415 444.003 47.8534 447.097 45.9967C450.248 44.0837 453.849 43.1272 457.9 43.1272C461.163 43.1272 464.032 43.7743 466.508 45.0683C468.984 46.3624 470.925 48.1347 472.331 50.3852V44.14H481.615V104.567H472.331ZM459.503 78.9108C462.035 78.9108 464.258 78.32 466.171 77.1385C468.14 75.957 469.659 74.3253 470.728 72.2436C471.853 70.1618 472.416 67.7706 472.416 65.07C472.416 62.3131 471.853 59.8937 470.728 57.812C469.659 55.7302 468.14 54.1267 466.171 53.0015C464.258 51.8199 462.035 51.2292 459.503 51.2292C457.028 51.2292 454.805 51.8199 452.836 53.0015C450.923 54.1267 449.404 55.7302 448.279 57.812C447.153 59.8937 446.591 62.2849 446.591 64.9856C446.591 67.7425 447.153 70.1618 448.279 72.2436C449.404 74.3253 450.923 75.957 452.836 77.1385C454.805 78.32 457.028 78.9108 459.503 78.9108ZM504.702 87.0127C500.032 87.0127 496.291 85.4374 493.478 82.2866C490.664 79.0796 489.258 74.3535 489.258 68.1082V44.14H498.541V67.1799C498.541 71.1183 499.301 74.1003 500.82 76.1258C502.395 78.095 504.59 79.0796 507.403 79.0796C510.666 79.0796 513.226 77.9262 515.083 75.6194C516.94 73.3126 517.868 70.0212 517.868 65.7451V44.14H527.151V86H517.868V79.5016C516.63 81.8646 514.886 83.7213 512.635 85.0717C510.441 86.3657 507.797 87.0127 504.702 87.0127ZM535.429 86V44.14H544.713V86H535.429ZM535.176 36.7132V26.6702H545.05V36.7132H535.176ZM571.881 87.0127C567.886 87.0127 564.313 86.0563 561.163 84.1433C558.068 82.2303 555.621 79.6141 553.82 76.2945C552.076 72.9187 551.204 69.1491 551.204 64.9856C551.204 60.7658 552.076 57.0243 553.82 53.761C555.621 50.4415 558.068 47.8534 561.163 45.9967C564.313 44.0837 567.914 43.1272 571.965 43.1272C575.228 43.1272 578.098 43.7743 580.574 45.0683C583.049 46.3624 584.99 48.1347 586.397 50.3852V25.2354H595.68V86H586.397V79.586C585.103 81.4989 583.274 83.215 580.911 84.7341C578.548 86.2532 575.538 87.0127 571.881 87.0127ZM573.569 78.9108C576.101 78.9108 578.323 78.32 580.236 77.1385C582.205 75.957 583.724 74.3253 584.793 72.2436C585.919 70.1618 586.481 67.7706 586.481 65.07C586.481 62.3131 585.919 59.8937 584.793 57.812C583.724 55.7302 582.205 54.1267 580.236 53.0015C578.323 51.8199 576.101 51.2292 573.569 51.2292C571.093 51.2292 568.871 51.8199 566.901 53.0015C564.989 54.1267 563.469 55.7302 562.344 57.812C561.219 59.8937 560.656 62.2849 560.656 64.9856C560.656 67.7425 561.219 70.1618 562.344 72.2436C563.469 74.3253 564.989 75.957 566.901 77.1385C568.871 78.32 571.093 78.9108 573.569 78.9108Z" fill="#0C0C0C"/>
+<defs>
+<linearGradient id="nav-paint0_linear_1693_86" x1="64.004" y1="24.7233" x2="-8.76347" y2="42.6462" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00EC97"/>
+<stop offset="1" stop-color="#0FCF8A"/>
+</linearGradient>
+<linearGradient id="nav-paint1_linear_1693_86" x1="61.7239" y1="33.0097" x2="-7.25395" y2="50.6509" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00EC97"/>
+<stop offset="1" stop-color="#0FCF8A"/>
+</linearGradient>
+<linearGradient id="nav-paint2_linear_1693_86" x1="151.018" y1="15.7663" x2="20.7791" y2="44.8622" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00EC97"/>
+<stop offset="1" stop-color="#0FCF8A"/>
+</linearGradient>
+<linearGradient id="nav-paint3_linear_1693_86" x1="149.602" y1="14.6562" x2="26.4709" y2="43.9051" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00EC97"/>
+<stop offset="1" stop-color="#0FCF8A"/>
+</linearGradient>
+</defs>
+</svg></a>
+            <nav class="v2-desktop-nav" aria-label="Main navigation"><a href="/" data-home-copy="home">Home</a>
+<details class="v2-dropdown"><summary data-i18n="products">Products</summary><div class="v2-dropdown-panel"><a href="index.html?product=perpetuals#trading" data-home-copy="perpetuals">Perpetuals</a><a href="index.html?product=spot#trading" data-i18n="spot_trading">Spot Trading</a><a href="index.html?product=swap#trading" data-home-copy="swap">Swap</a><span class="v2-disabled" tabindex="0" aria-disabled="true" aria-describedby="nav-rewards-status"><span data-i18n="rewards">Rewards</span><span class="coming_soon product-status-tooltip v2-item-status" id="nav-rewards-status" role="tooltip" data-i18n="coming_soon">Coming Soon</span></span><span class="v2-disabled" tabindex="0" aria-disabled="true" aria-describedby="nav-portfolio-status"><span data-i18n="portfolio">Portfolio</span><span class="coming_soon product-status-tooltip v2-item-status" id="nav-portfolio-status" role="tooltip" data-i18n="coming_soon">Coming Soon</span></span></div></details>
+<a href="agents.html" data-v2="0">Agents</a>
+<details class="v2-dropdown"><summary data-i18n="resources">Resources</summary><div class="v2-dropdown-panel"><a href="https://docs.nectarliquid.com/" target="_blank" rel="noopener noreferrer" data-i18n="documentation">Documentation</a><a href="brand-kit.html" data-brand-nav>Brand kit</a><span class="v2-disabled" tabindex="0" aria-disabled="true" aria-describedby="nav-api-status"><span>API</span><span class="coming_soon product-status-tooltip v2-item-status" id="nav-api-status" role="tooltip" data-i18n="coming_soon">Coming Soon</span></span></div></details>
+<details class="v2-dropdown"><summary data-i18n="community">Community</summary><div class="v2-dropdown-panel"><a href="https://x.com/NectarLiquid">X (Twitter)</a><a href="https://t.me/nectarliquid">Telegram</a><a href="https://www.linkedin.com/company/nectarliquid/">LinkedIn</a><a href="https://discord.gg/xqBAc8c5Ts">Discord</a></div></details>
+</nav><div class="v3-header-actions"><a class="primary_btn w-button v3-nav-cta" href="https://app.nectarliquid.com/" data-i18n="nav_start_trading">Start trading</a><div class="v2-desktop-language-slot"></div></div><div class="menu_button menu-button w-nav-button" aria-label="Open menu">
+                <div class="menu-btn">
+                  <div style="-webkit-transform:translate3d(0, 0px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);width:10px" class="menu-btn-line top"></div>
+                  <div style="-webkit-transform:translate3d(0px, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0px, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0px, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0px, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:1" class="menu-btn-line middle"></div>
+                  <div style="-webkit-transform:translate3d(0, 0px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);width:18px" class="menu-btn-line bottom"></div>
+                </div>
+            </div>
+
+          </div>
+          <nav role="navigation" class="nav_menu_continer nav-menu w-clearfix w-nav-menu">
+            <div class="v2-mobile-pages"><a class="footer_link menu" href="/" data-home-copy="home">Home</a><a class="footer_link menu" href="agents.html" data-v2="0">Agents</a></div><div class="drop_menu_wrapper">
+              <div style="-webkit-transform:translate3d(0, 111px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 111px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 111px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 111px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="w-layout-grid footer_link_grid-copy">
+                <div class="w-layout-vflex link_list_wrapper">
+                  <h3 class="link_title" data-i18n="products">Products</h3>
+                  <a href="index.html?product=spot#trading" class="footer_link menu" data-i18n="spot_trading">Spot Trading</a>
+                  <a href="index.html?product=perpetuals#trading" class="footer_link menu" data-home-copy="perpetuals">Perpetuals</a>
+                  <a href="index.html?product=swap#trading" class="footer_link menu" data-home-copy="swap">Swap</a><p class="footer_link diabled_link product-pending" tabindex="0" aria-disabled="true" aria-describedby="mobile-rewards-status"><span data-i18n="rewards">Rewards</span><span class="coming_soon product-status-tooltip inline-item-status" id="mobile-rewards-status" role="tooltip" data-i18n="coming_soon">Coming Soon</span></p>
+                  <p class="footer_link diabled_link product-pending" tabindex="0" aria-disabled="true" aria-describedby="mobile-portfolio-status"><span data-i18n="portfolio">Portfolio</span><span class="coming_soon product-status-tooltip inline-item-status" id="mobile-portfolio-status" role="tooltip" data-i18n="coming_soon">Coming Soon</span></p>
+                </div>
+                <div class="w-layout-vflex link_list_wrapper">
+                  <h3 class="link_title" data-i18n="resources">Resources</h3>
+                  <a href="https://docs.nectarliquid.com/" target="_blank" rel="noopener noreferrer" class="footer_link active" data-i18n="documentation">Documentation</a><a href="brand-kit.html" class="footer_link active" data-brand-nav>Brand kit</a>
+                  <p class="footer_link diabled_link product-pending" tabindex="0" aria-disabled="true" aria-describedby="mobile-api-status"><span>API</span><span class="coming_soon product-status-tooltip inline-item-status" id="mobile-api-status" role="tooltip" data-i18n="coming_soon">Coming Soon</span></p>
+                </div>
+                <div class="w-layout-vflex link_list_wrapper">
+                  <h3 class="link_title" data-i18n="community">Community</h3>
+                  <a href="https://x.com/NectarLiquid" target="_blank" rel="noopener noreferrer" class="footer_link menu">X (Twitter)</a>
+                  <a href="https://t.me/nectarliquid" target="_blank" rel="noopener noreferrer" class="footer_link menu">Telegram</a>
+                  <a href="https://www.linkedin.com/company/nectarliquid/" target="_blank" rel="noopener noreferrer" class="footer_link menu">LinkedIn</a>
+                  <a href="https://discord.gg/xqBAc8c5Ts" target="_blank" rel="noopener noreferrer" class="footer_link menu">Discord</a>
+                </div>
+              </div>
+            </div>
+            <div class="menu_copyright_wrapper">
+              <div style="-webkit-transform:translate3d(0, 100px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="w-layout-hflex menu_footer_container">
+                <div class="w-layout-hflex menu_copyright_container">
+                  <p class="paragraph-6"><span>© </span><span data-current-year></span><span data-i18n="copyright_suffix"> Nectarliquid. All rights reserved.</span></p>
+                  <p class="paragraph-5">Privacy Policy</p>
+                  <p class="paragraph-4">Terms of Service</p>
+                </div>
+                <div class="v2-menu-language-slot">            <div class="language-picker">
+                <button class="language-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-menu">
+                  <span class="language-icon" aria-hidden="true"></span>
+                  <span class="language-code">EN</span>
+                  <span class="language-chevron" aria-hidden="true"></span>
+                  <span class="sr-only" data-i18n="language_selector">Select language</span>
+                </button>
+                <div class="language-menu" id="language-menu" role="listbox" aria-label="Language" hidden>
+                  <button class="language-option is-active" type="button" role="option" aria-selected="true" data-language="en">English</button>
+                  <button class="language-option" type="button" role="option" aria-selected="false" data-language="ru">Русский</button>
+                  <button class="language-option" type="button" role="option" aria-selected="false" data-language="zh">中文</button>
+                  <button class="language-option" type="button" role="option" aria-selected="false" data-language="fr">Français</button><button class="language-option" type="button" role="option" aria-selected="false" data-language="es">Español</button><button class="language-option" type="button" role="option" aria-selected="false" data-language="pt">Português</button><button class="language-option" type="button" role="option" aria-selected="false" data-language="tr">Türkçe</button><button class="language-option" type="button" role="option" aria-selected="false" data-language="ko">한국어</button>
+                </div>
+            </div></div>
+                <div class="w-layout-hflex link_wrapper_menu">
+                  <a data-w-id="46212ae0-fc1f-b200-8c06-c045f80b14b8" href="https://t.me/nectarliquid" target="_blank" rel="noopener noreferrer" class="nav-socials_menu social-brand-link" aria-label="Telegram"><span class="social-brand-icon social-brand-icon--telegram" aria-hidden="true"></span></a>
+                  <a data-w-id="46212ae0-fc1f-b200-8c06-c045f80b14ba" href="https://x.com/NectarLiquid" target="_blank" rel="noopener noreferrer" class="nav-socials_menu social-brand-link" aria-label="X"><span class="social-brand-icon social-brand-icon--x" aria-hidden="true"></span></a>
+                  <a href="https://www.linkedin.com/company/nectarliquid/" target="_blank" rel="noopener noreferrer" class="nav-socials_menu social-brand-link" aria-label="LinkedIn"><span class="social-brand-icon social-brand-icon--linkedin" aria-hidden="true"></span></a>
+                  <a href="https://discord.gg/xqBAc8c5Ts" target="_blank" rel="noopener noreferrer" class="nav-socials_menu social-brand-link" aria-label="Discord"><span class="social-brand-icon social-brand-icon--discord" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </div><img src="images/backgrounds/liquid-ribbon-wide.webp" loading="lazy" sizes="100vw" srcset="images/backgrounds/liquid-ribbon-1600.webp 500w, images/backgrounds/liquid-ribbon-1600.webp 800w, images/backgrounds/liquid-ribbon-1600.webp 1080w, images/backgrounds/liquid-ribbon-1600.webp 1600w, images/backgrounds/liquid-ribbon-wide.webp 1878w" alt="" class="image-7">
+            <div class="text-block">Menu</div>
+          </nav>
+        </div>
+      </div>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="agent-cutout-edge" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="0.65" result="cutout"/><feComposite in="SourceGraphic" in2="cutout" operator="in"/></filter></defs></svg><div class="faq-footer-stack"><main class="marketing-main" id="site-main">
+<section id="main-content" tabindex="-1" class="v2-hero v2-dark-hero v7-hero agent-orbit-hero">
+ <div class="v2-hero-scene v7-hero-media" data-agent-hero-motion aria-hidden="true">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="images/agents/emerald-trail-fallback.png">
+          <img data-hero-poster data-agent-hero-poster src="images/agents/emerald-trail-opening.png" data-fallback="images/agents/emerald-trail-fallback.png" width="1280" height="1024" alt="" fetchpriority="high">
+        </picture>
+        <video data-agent-hero-video autoplay muted loop playsinline preload="none" width="1280" height="1024" aria-hidden="true" tabindex="-1">
+          <source data-src="videos/agents/emerald-trail.webm" type='video/webm; codecs="vp9"'>
+        </video>
+      </div>
+ <div class="v2-section">
+  <div class="v2-hero-copy">
+   <h1 class="v2-title" data-v2="2">Build an agent that trades by your playbook.</h1>
+   <p class="v2-copy" data-v2="3">Build a super intelligent trading agent around your strategy. Test your decisions. Stay in control.</p>
+  </div>
+  <aside class="agent-hero-rail">
+   <dl class="agent-hero-facts">
+    <div><dt data-agent-copy="factSI">Super intelligent agent trading</dt><dd>SI</dd></div>
+    <div><dt data-agent-copy="factModel">OpenAI, Claude or DeepSeek</dt><dd data-agent-copy="model">Model</dd></div>
+    <div><dt data-agent-copy="factRules">Permissions and execution limits</dt><dd data-agent-copy="rules">Rules</dd></div>
+   </dl>
+   <div class="agent-hero-actions"><a class="primary_btn w-button" href="#marketplace" data-v2="4">Explore agents</a><a class="primary_btn w-button agent-secondary" href="https://app.nectarliquid.com/#/agents" data-v2="17">Build your own</a></div>
+  </aside>
+ </div>
+</section>
+<section class="agent-section agent-build" id="agent-builder" data-nav-theme="light">
+ <div class="agent-container agent-split">
+  <div class="agent-section-copy"><h2 class="v2-heading" data-agent-copy="buildTitle">Build your own SI agent.</h2><p class="v2-copy" data-agent-copy="buildBody">Choose your model, define your instructions and approve the tools your agent can use. Set trading limits and test in paper mode before enabling live execution.</p><a class="primary_btn w-button" href="https://app.nectarliquid.com/#/agents" data-agent-copy="buildAction">Build your agent</a></div>
+  <figure class="agent-builder-visual"><img src="images/illustrations/agent-builder.webp?v=99c78272368d" width="1254" height="1254" alt="" loading="lazy"></figure>
+ </div>
+</section>
+<section id="agent-controls" class="agent-section agent-dark agent-controls" data-nav-theme="dark">
+ <div class="agent-container">
+  <div class="v2-section-intro"><h2 class="v2-heading" data-copy="capabilities">Built around your decisions.</h2><p class="v2-copy" data-copy="capabilitiesCopy">From the first test to every live order, your permissions define the boundaries.</p></div>
+  <div class="v2-capabilities agent-features">
+   <article><span class="agent-feature-art" data-art="limits"><img src="images/illustrations/agent-limits.webp?v=7fb8e2ebdb25" width="1254" height="1254" alt="" loading="lazy"></span><h3 data-copy="limits">Set your limits</h3><p data-copy="limitsCopy">Choose markets, assets, trade size, leverage and daily loss limits before execution.</p></article>
+   <article><span class="agent-feature-art" data-art="tools"><img src="images/illustrations/approved-tools.webp?v=15e7b741e9bf" width="1254" height="1254" alt="" loading="lazy"></span><h3 data-copy="tools">Approve your tools</h3><p data-copy="toolsCopy">Decide which MCP tools your agent can use, with separate read and write permissions.</p></article>
+   <article><span class="agent-feature-art" data-art="funds"><img src="images/illustrations/fund-flow.webp?v=c2692ab4c682" width="1254" height="1254" alt="" loading="lazy"></span><h3 data-copy="funding">Follow your funds</h3><p data-copy="fundingCopy">Review the route, destination, costs and approvals, then track funds through execution.</p></article>
+  </div>
+ </div>
+</section>
+<section id="paper-trading" class="agent-section agent-test" data-nav-theme="light">
+ <div class="agent-container agent-split">
+  <div class="agent-testing-art"><img src="images/illustrations/paper-trading.webp?v=eb3b3ed7ffc2" width="1254" height="1254" alt="" loading="lazy"></div>
+  <div class="agent-section-copy"><h2 class="v2-heading" data-v2="19">Test first. Then take control.</h2><p class="v2-copy" data-agent-copy="testBody">See how your strategy behaves in paper mode before you choose live execution. Review its decisions, permissions and allocation at your own pace.</p><a class="primary_btn w-button" href="#marketplace" data-v2="4">Explore agents</a></div>
+ </div>
+</section>
+<section class="agent-section agent-dark agent-market" id="marketplace" data-nav-theme="dark">
+ <div class="agent-container agent-market-layout">
+  <div class="v2-section-intro agent-market-copy"><h2 class="v2-heading" data-agent-copy="dashboardTitle">Your agents. One clear view.</h2><p class="v2-copy" data-agent-copy="dashboardBody">Review allocations, recent activity and your agents’ status from one dashboard.</p><a class="primary_btn w-button" href="https://app.nectarliquid.com/" data-i18n="join_testnet">Join Testnet</a></div>
+  <figure class="agent-dashboard trading-browser">
+   <div class="trading-browser-bar" aria-hidden="true"><span class="trading-browser-dots"><i></i><i></i><i></i></span><span class="trading-browser-address">app.nectarliquid.com</span><span></span></div>
+   <div class="trading-browser-view"><img src="images/previews/agents-overview.webp?v=ea9fa6fce84b" width="1118" height="676" alt="Nectarliquid Agents overview showing allocations, agent status and portfolio activity" loading="lazy"></div>
+  </figure>
+ </div>
+</section>
+<section class="v2-closing agent-closing" data-token-section data-nav-theme="light"><div class="agent-container"><div><h2 class="v2-heading" data-v2="24">Your strategy. Your next move.</h2><p class="v2-copy" data-v2="25">Put your strategy in motion with super intelligent agent trading, guided by your instructions and limits.</p><a class="primary_btn w-button" href="https://app.nectarliquid.com/" data-i18n="join_testnet">Join Testnet</a></div><div class="orbit-closing-visual"><div class="orbit-logo-surface"><img class="v4-closing-art" src="images/illustrations/nectarliquid-glass-mark.webp?v=99586930b248" width="1254" height="1254" alt="" loading="lazy"></div></div></div><section class="v5-token-carousel" data-token-rise aria-label="Crypto assets"><div class="v5-token-window"><div class="v5-token-track"><div class="v5-token-group" role="list"><figure class="v6-token" role="listitem" aria-label="BTC"><img src="images/tokens/btc.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="ETH"><img src="images/tokens/eth.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="SOL"><img src="images/tokens/sol.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="PUMP"><img src="images/tokens/pump.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="USDC"><img src="images/tokens/usdc.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="USDT"><img src="images/tokens/usdt.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="CNGN"><img src="images/tokens/cngn.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="BNB"><img src="images/tokens/bnb.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="AVAX"><img src="images/tokens/avax.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="SUI"><img src="images/tokens/sui.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="LINK"><img src="images/tokens/link.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="DOGE"><img src="images/tokens/doge.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="ADA"><img src="images/tokens/ada.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="DOT"><img src="images/tokens/dot.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="AAVE"><img src="images/tokens/aave.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="LTC"><img src="images/tokens/ltc.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="OP"><img src="images/tokens/op.svg?v=3" width="94" height="94" alt=""></figure><figure class="v6-token" role="listitem" aria-label="NEAR"><img src="images/tokens/near.svg?v=3" width="94" height="94" alt=""></figure></div></div></div></section></section>
+<section class="v2-section v2-faq v2-reveal"><h2 class="v2-heading" data-copy="faq">Frequently asked questions</h2><div class="v2-faq-list">
+<details class="v2-details"><summary><span data-si-copy="faqQuestion">What is super intelligent (SI) agent trading?</span></summary><div class="v2-answer"><p data-si-copy="faqAnswer">SI stands for super intelligent agent trading. It brings artificial intelligence (AI) models, your instructions and approved tools into one trading workflow. You choose the permissions and limits that guide the agent’s decisions.</p></div></details><details class="v2-details"><summary data-copy="qAgent">What is a trading agent?</summary><div class="v2-answer"><p data-copy="aAgent">An agent uses a model, your instructions and approved tools to evaluate a strategy. Paper trading lets you test its decisions before considering live execution.</p></div></details><details class="v2-details"><summary data-copy="qKeys">Can I use my own model?</summary><div class="v2-answer"><p data-copy="aKeys">The planned builder supports your own OpenAI, Claude or DeepSeek API key, with model budgets and cost tracking. Each connected MCP tool requires permission.</p></div></details><details class="v2-details"><summary data-copy="qControl">How do I control live trading?</summary><div class="v2-answer"><p data-copy="aControl">Review delegated access, funding, permitted markets, trade size, leverage, slippage and daily loss limits before activation. Pause, revoke access and close-position controls are part of the workflow.</p></div></details><details class="v2-details"><summary data-copy="qCopy">How does copying an agent work?</summary><div class="v2-answer"><p data-copy="aCopy">Choose a specific agent version, review its verified history, then set your own allocation, risk limits and stop conditions. Paper and live results are displayed separately.</p></div></details><details class="v2-details"><summary data-copy="qFees">How is profit sharing calculated?</summary><div class="v2-answer"><p data-copy="aFees">The planned model applies performance fees only to realized new net profit above your previous high-water mark. Creator and platform terms are shown before activation.</p></div></details>
+</div></section></main><section role="contentinfo" class="section footer" id="footer" data-nav-theme="dark">
+        <div class="w-layout-blockcontainer container footer w-container">
+          <div class="footer_link_wrapper"><div class="footer-orbit-intro"><h2 data-si-copy="footerHeading">Stay in the flow.</h2><a class="primary_btn w-button" href="https://discord.gg/xqBAc8c5Ts" target="_blank" rel="noopener noreferrer"><span class="social-brand-icon social-brand-icon--discord" data-button-icon aria-hidden="true"></span><span data-button-label data-i18n="join_discord">Join Discord</span></a></div>
+            <div class="w-layout-grid footer_link_grid">
+              <div class="w-layout-vflex link_list_wrapper space">
+                <h3 class="link_title" data-i18n="products">Products</h3>
+                <a href="https://app.nectarliquid.com/" target="_blank" rel="noopener noreferrer" class="footer_link active" data-i18n="spot_trading">Spot Trading</a>
+                <a href="https://app.nectarliquid.com/" target="_blank" rel="noopener noreferrer" class="footer_link active" data-i18n="futures">Futures</a>
+                <a href="agents.html" class="footer_link active" data-v2="0">Agents</a><p class="footer_link diabled_link product-pending" tabindex="0" aria-disabled="true" aria-describedby="footer-rewards-status"><span data-i18n="rewards">Rewards</span><span class="coming_soon product-status-tooltip inline-item-status" id="footer-rewards-status" role="tooltip" data-i18n="coming_soon">Coming Soon</span></p>
+                <p class="footer_link diabled_link product-pending" tabindex="0" aria-disabled="true" aria-describedby="footer-portfolio-status"><span data-i18n="portfolio">Portfolio</span><span class="coming_soon product-status-tooltip inline-item-status" id="footer-portfolio-status" role="tooltip" data-i18n="coming_soon">Coming Soon</span></p>
+              </div>
+              <div class="w-layout-vflex link_list_wrapper">
+                <h3 class="link_title" data-i18n="resources">Resources</h3>
+                <a href="https://docs.nectarliquid.com/" target="_blank" rel="noopener noreferrer" class="footer_link active" data-i18n="documentation">Documentation</a><a href="brand-kit.html" class="footer_link active" data-brand-nav>Brand kit</a>
+                <p class="footer_link diabled_link product-pending" tabindex="0" aria-disabled="true" aria-describedby="footer-api-status"><span>API</span><span class="coming_soon product-status-tooltip inline-item-status" id="footer-api-status" role="tooltip" data-i18n="coming_soon">Coming Soon</span></p>
+              </div>
+              <div class="w-layout-vflex link_list_wrapper">
+                <h3 class="link_title" data-i18n="community">Community</h3>
+                <a href="https://x.com/NectarLiquid" target="_blank" rel="noopener noreferrer" class="footer_link active">X (Twitter)</a>
+                <a href="https://t.me/nectarliquid" target="_blank" rel="noopener noreferrer" class="footer_link active">Telegram</a>
+                <a href="https://www.linkedin.com/company/nectarliquid/" target="_blank" rel="noopener noreferrer" class="footer_link active">LinkedIn</a>
+                <a href="https://discord.gg/xqBAc8c5Ts" target="_blank" rel="noopener noreferrer" class="footer_link active">Discord</a>
+              </div>
+            </div>
+          </div>
+          <div class="v4-footer-art liquid-footer-stage" aria-hidden="true"><svg class="v4-footer-logo" viewBox="0 0 600 112" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M46.5458 35.5014C35.0183 -5.55564 5.29917 36.0971 6.02026 78.3666C6.74135 120.636 25.1956 110.843 28.0673 74.903C30.939 38.9628 39.9162 34.3675 45.87 53.3961C54.8972 82.2505 51.7792 54.1336 46.5458 35.5014Z" fill="currentColor"/>
+<path d="M40.8102 83.1471C54.2013 131.866 115.047 87.1874 121.295 38.307C127.542 -10.5733 92.6274 -1.38349 81.0524 39.7783C69.4775 80.9401 52.5231 85.2161 45.2183 62.5662C34.1434 28.2206 34.7296 61.0374 40.8102 83.1471Z" fill="currentColor"/>
+<path d="M145.159 86V26.9095H154.444L183.736 70.8897V26.9095H193.022V86H183.736L154.444 42.1042V86H145.159ZM221.842 87.013C217.677 87.013 213.991 86.1126 210.783 84.3117C207.632 82.4546 205.127 79.894 203.27 76.6299C201.469 73.3659 200.569 69.5672 200.569 65.2339C200.569 60.9006 201.469 57.0738 203.27 53.7535C205.071 50.3769 207.575 47.76 210.783 45.9029C213.991 44.0458 217.705 43.1172 221.926 43.1172C226.034 43.1172 229.608 44.0176 232.647 45.8185C235.742 47.6193 238.134 50.0392 239.822 53.0782C241.51 56.1171 242.354 59.5218 242.354 63.2924C242.354 63.8551 242.354 64.4742 242.354 65.1495C242.354 65.7686 242.298 66.472 242.186 67.2599H207.407V61.0132H233.069C232.9 57.8617 231.746 55.3574 229.608 53.5002C227.526 51.6431 224.965 50.7146 221.926 50.7146C219.731 50.7146 217.705 51.221 215.848 52.234C213.991 53.1907 212.5 54.6258 211.374 56.5392C210.249 58.3963 209.686 60.7881 209.686 63.7145V66.0781C209.686 68.8919 210.249 71.3118 211.374 73.3378C212.5 75.3074 213.963 76.7988 215.764 77.8118C217.621 78.8247 219.647 79.3312 221.842 79.3312C224.318 79.3312 226.4 78.7685 228.088 77.6429C229.777 76.5174 231.015 74.9979 231.803 73.0845H241.173C240.441 75.7295 239.175 78.1213 237.374 80.2598C235.629 82.342 233.435 84.0022 230.79 85.2403C228.201 86.4221 225.218 87.013 221.842 87.013ZM268.999 87.013C264.835 87.013 261.12 86.0844 257.856 84.2273C254.649 82.3702 252.116 79.8096 250.259 76.5455C248.402 73.2252 247.473 69.3984 247.473 65.0651C247.473 60.7318 248.402 56.9331 250.259 53.6691C252.116 50.3488 254.649 47.76 257.856 45.9029C261.12 44.0458 264.835 43.1172 268.999 43.1172C274.177 43.1172 278.538 44.4679 282.084 47.1691C285.629 49.8704 287.88 53.5565 288.837 58.2275H279.213C278.651 55.9764 277.441 54.2318 275.584 52.9938C273.726 51.6994 271.504 51.0522 268.915 51.0522C266.833 51.0522 264.863 51.615 263.006 52.7405C261.205 53.8098 259.742 55.3855 258.616 57.4678C257.547 59.4937 257.012 62.0262 257.012 65.0651C257.012 68.0478 257.547 70.6083 258.616 72.7469C259.742 74.8291 261.205 76.4048 263.006 77.4741C264.863 78.5433 266.833 79.078 268.915 79.078C271.504 79.078 273.726 78.4589 275.584 77.2208C277.441 75.9828 278.651 74.21 279.213 71.9027H288.837C287.936 76.4048 285.685 80.0628 282.084 82.8766C278.538 85.6342 274.177 87.013 268.999 87.013ZM310.539 86C307.95 86 305.755 85.6905 303.954 85.0714C302.153 84.4524 300.803 83.2706 299.902 81.526C299.002 79.7814 298.552 77.249 298.552 73.9287V51.9808H291.376V44.1302H298.552V33.4095H307.837V44.1302H319.064V51.9808H307.837V72.6624C307.837 74.2945 307.978 75.5044 308.259 76.2923C308.597 77.0239 309.16 77.5022 309.948 77.7273C310.792 77.9524 312.002 78.065 313.578 78.065H318.642V86H310.539ZM337.536 87.013C334.272 87.013 331.486 86.4502 329.179 85.3247C326.928 84.1429 325.212 82.5953 324.03 80.6819C322.904 78.7685 322.342 76.6862 322.342 74.4352C322.342 69.9893 323.945 66.5564 327.153 64.1365C330.361 61.7166 334.582 60.5067 339.815 60.5067C342.179 60.5067 344.289 60.7037 346.147 61.0976C348.004 61.4353 349.523 61.8011 350.705 62.195V60.2534C350.705 56.9894 349.805 54.5695 348.004 52.9938C346.259 51.418 343.924 50.6301 340.997 50.6301C338.802 50.6301 336.861 51.0804 335.173 51.9808C333.484 52.8812 332.415 54.457 331.965 56.708H323.017C323.354 53.6691 324.367 51.1648 326.056 49.1951C327.8 47.1691 329.967 45.6497 332.556 44.6367C335.144 43.6237 337.958 43.1172 340.997 43.1172C347.075 43.1172 351.746 44.6367 355.01 47.6756C358.33 50.7146 359.991 54.9072 359.991 60.2534V71.2274C359.991 73.3659 360.103 74.9135 360.328 75.8702C360.61 76.8269 361.032 77.446 361.594 77.7273C362.214 77.9524 363.03 78.065 364.042 78.065H364.465V86H362.439C359.625 86 357.261 85.5779 355.348 84.7338C353.491 83.8896 352.196 82.2013 351.465 79.6689C350.114 81.7511 348.285 83.4957 345.978 84.9026C343.67 86.3095 340.857 87.013 337.536 87.013ZM339.393 79.7533C341.532 79.7533 343.361 79.2468 344.88 78.2338C346.4 77.1646 347.61 75.7858 348.51 74.0975C349.467 72.3529 350.058 70.4958 350.283 68.5261C349.045 68.1884 347.582 67.8508 345.893 67.5131C344.205 67.1755 342.489 67.0066 340.744 67.0066C337.761 67.0066 335.51 67.6257 333.991 68.8638C332.471 70.1019 331.712 71.7339 331.712 73.7598C331.712 75.5044 332.387 76.9395 333.738 78.065C335.088 79.1905 336.973 79.7533 339.393 79.7533ZM371.34 86V44.1302H380.626V50.6301C381.639 48.4916 382.99 46.8315 384.678 45.6497C386.366 44.4116 388.336 43.7925 390.587 43.7925H396.412V52.1496H389.658C387.745 52.1496 386.113 52.6842 384.762 53.7535C383.412 54.7665 382.371 56.3704 381.639 58.5651C380.964 60.7599 380.626 63.5456 380.626 66.9222V86H371.34ZM403.575 86V25.2212H412.861V86H403.575ZM421.464 86V44.1302H430.749V86H421.464ZM421.211 36.7017V26.6563H431.087V36.7017H421.211ZM472.443 104.571V79.5845C471.149 81.4979 469.32 83.2143 466.956 84.7338C464.593 86.2532 461.582 87.013 457.924 87.013C453.928 87.013 450.355 86.0563 447.203 84.1429C444.108 82.2295 441.66 79.6126 439.859 76.2923C438.114 72.9157 437.242 69.1452 437.242 64.9807C437.242 60.7599 438.114 57.0175 439.859 53.7535C441.66 50.4332 444.108 47.8444 447.203 45.9873C450.355 44.0739 453.956 43.1172 458.008 43.1172C461.272 43.1172 464.142 43.7644 466.619 45.0588C469.095 46.3531 471.036 48.1258 472.443 50.3769V44.1302H481.729V104.571H472.443ZM459.612 78.9091C462.145 78.9091 464.367 78.3182 466.281 77.1364C468.251 75.9546 469.77 74.3226 470.839 72.2404C471.965 70.1581 472.528 67.7664 472.528 65.0651C472.528 62.3075 471.965 59.8876 470.839 57.8054C469.77 55.7232 468.251 54.1193 466.281 52.9938C464.367 51.8119 462.145 51.221 459.612 51.221C457.136 51.221 454.913 51.8119 452.943 52.9938C451.03 54.1193 449.51 55.7232 448.385 57.8054C447.259 59.8876 446.697 62.2794 446.697 64.9807C446.697 67.7382 447.259 70.1581 448.385 72.2404C449.51 74.3226 451.03 75.9546 452.943 77.1364C454.913 78.3182 457.136 78.9091 459.612 78.9091ZM504.822 87.013C500.151 87.013 496.408 85.4372 493.594 82.2857C490.781 79.078 489.374 74.3507 489.374 68.104V44.1302H498.659V67.1755C498.659 71.1148 499.419 74.0975 500.938 76.1235C502.514 78.0931 504.709 79.078 507.523 79.078C510.787 79.078 513.347 77.9243 515.205 75.617C517.062 73.3096 517.99 70.0174 517.99 65.7404V44.1302H527.276V86H517.99V79.5C516.752 81.8637 515.008 83.7208 512.757 85.0714C510.562 86.3658 507.917 87.013 504.822 87.013ZM535.556 86V44.1302H544.841V86H535.556ZM535.303 36.7017V26.6563H545.179V36.7017H535.303ZM572.016 87.013C568.02 87.013 564.447 86.0563 561.295 84.1429C558.2 82.2295 555.752 79.6126 553.951 76.2923C552.206 72.9157 551.334 69.1452 551.334 64.9807C551.334 60.7599 552.206 57.0175 553.951 53.7535C555.752 50.4332 558.2 47.8444 561.295 45.9873C564.447 44.0739 568.048 43.1172 572.1 43.1172C575.364 43.1172 578.234 43.7644 580.711 45.0588C583.187 46.3531 585.128 48.1258 586.535 50.3769V25.2212H595.821V86H586.535V79.5845C585.241 81.4979 583.412 83.2143 581.048 84.7338C578.685 86.2532 575.674 87.013 572.016 87.013ZM573.704 78.9091C576.237 78.9091 578.459 78.3182 580.373 77.1364C582.343 75.9546 583.862 74.3226 584.931 72.2404C586.057 70.1581 586.62 67.7664 586.62 65.0651C586.62 62.3075 586.057 59.8876 584.931 57.8054C583.862 55.7232 582.343 54.1193 580.373 52.9938C578.459 51.8119 576.237 51.221 573.704 51.221C571.228 51.221 569.005 51.8119 567.035 52.9938C565.122 54.1193 563.602 55.7232 562.477 57.8054C561.351 59.8876 560.789 62.2794 560.789 64.9807C560.789 67.7382 561.351 70.1581 562.477 72.2404C563.602 74.3226 565.122 75.9546 567.035 77.1364C569.005 78.3182 571.228 78.9091 573.704 78.9091Z" fill="currentColor"/></svg><canvas class="v4-footer-liquid" hidden></canvas></div>
+          <div class="footer-disclaimer" data-footer-disclaimer><p>Nectarliquid gives you tools to explore markets, develop strategies and make your own trading decisions. Digital assets can change in value quickly, and trading may result in a loss of funds. Leveraged positions increase exposure to price movements and may be liquidated when margin requirements are no longer met. Review the order, available liquidity, fees and margin before confirming a trade, and choose limits that suit your circumstances.</p><p>SI agent trading uses artificial-intelligence models, your instructions and approved tools to support automated strategies. Models can make mistakes, misunderstand instructions or act on incomplete information. No agent, strategy, historical result or simulation guarantees a profit or removes trading risk. Review permissions and execution limits carefully, monitor your agents and positions, and understand the actions you authorise. Network congestion, smart-contract vulnerabilities, data errors, changing liquidity and third-party service interruptions may affect pricing, access or execution.</p><p>The content on this website is provided for general information and product education; it is not financial, investment, legal or tax advice, or a personalised recommendation to trade. Consider your experience, objectives and ability to bear losses, and seek independent advice where appropriate. You remain responsible for your decisions and for understanding the rules that apply to you. Testnet activity is intended for testing and familiarisation. Testnet balances, simulated performance and example figures should not be treated as live trading results or a promise of future performance.</p></div>
+          <div class="footer_copyright_wrapper">
+            <div class="w-layout-hflex footer_container">
+              <div class="w-layout-hflex menu_copyright_container">
+                <p class="paragraph"><span>© </span><span data-current-year>2026</span><span data-i18n="copyright_suffix"> Nectarliquid. All rights reserved.</span></p>
+                <button class="cookie-settings-trigger" type="button" data-cookie-settings>Cookie settings</button>
+                <p class="paragraph-2">Privacy Policy</p>
+                <p class="paragraph-3">Terms of Service</p>
+              </div>
+              <div class="language-picker footer-language-picker">
+                <button class="language-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="footer-language-menu">
+                  <span class="language-icon" aria-hidden="true"></span>
+                  <span class="language-name" data-current-language-name>English</span>
+                  <span class="language-chevron" aria-hidden="true"></span>
+                  <span class="sr-only" data-i18n="language_selector">Select language</span>
+                </button>
+                <div class="language-menu" id="footer-language-menu" role="listbox" aria-label="Language" hidden>
+                  <button class="language-option is-active" type="button" role="option" aria-selected="true" data-language="en">English</button>
+                  <button class="language-option" type="button" role="option" aria-selected="false" data-language="ru">Русский</button>
+                  <button class="language-option" type="button" role="option" aria-selected="false" data-language="zh">中文</button>
+                  <button class="language-option" type="button" role="option" aria-selected="false" data-language="fr">Français</button><button class="language-option" type="button" role="option" aria-selected="false" data-language="es">Español</button><button class="language-option" type="button" role="option" aria-selected="false" data-language="pt">Português</button><button class="language-option" type="button" role="option" aria-selected="false" data-language="tr">Türkçe</button><button class="language-option" type="button" role="option" aria-selected="false" data-language="ko">한국어</button>
+                </div>
+            </div>
+              <div class="footer-credit">
+                <a class="footer-credit-link" href="https://madebyzevo.com" target="_blank" rel="noopener noreferrer" aria-describedby="footer-zevo-tooltip">made by ZEVO</a>
+                <span class="footer-credit-tooltip" id="footer-zevo-tooltip" role="tooltip">website developed by ZEVO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section></div>
+    </div>
+  </div>
+  </body>
+</html>
