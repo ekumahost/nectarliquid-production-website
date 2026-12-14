@@ -1,29 +1,14 @@
 <!DOCTYPE html>
-<!--
-  __  __    _    ____  _____   ______   __  ______ _______     ______
- |  \/  |  / \  |  _ \| ____| | __ ) \ / / |___  /| ____\ \   / / __ \
- | |\/| | / _ \ | | | |  _|   |  _ \\ V /     / / |  _|  \ \ / / |  | |
- | |  | |/ ___ \| |_| | |___  | |_) || |     / /__| |___  \ V /| |__| |
- |_|  |_/_/   \_\____/|_____| |____/ |_|    /_____|_____|  \_/  \____/
-
-  Zevo is a digital product studio creating high-end websites, web apps,
-  digital experiences, brands, motion, and development.
--->
 <html lang="en" data-wf-page="68c02d14ee9c3b34934e90aa" data-wf-site="68c02d12ee9c3b34934e8f84">
 <head>
   <meta charset="utf-8">
   <style id="nectar-loader-critical">html,body{margin:0;background:#0c0c0c}body{opacity:1}.site-loader{position:fixed;inset:0;z-index:30000;background:#0c0c0c;color:#e6fff6;overflow:hidden}.site-loader[hidden]{display:none}.site-loader-frame{height:100%;box-sizing:border-box;padding:4vw;display:flex;flex-direction:column}.site-loader-logo{width:156px;height:auto}.site-loader-bottom{margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}.site-loader-number{font-size:clamp(112px,19vw,360px);line-height:1}.site-loader-percent{font-size:.27em}.site-loader-track{grid-column:1/-1;height:2px;background:#e6fff62b}
-/* Bootstrap decides whether this navigation needs the loader before either surface is painted. */
 .site-loader{visibility:hidden}html[data-loader-state] .site-loader{visibility:visible}html:not([data-loader-state]) .page_wrapper{visibility:hidden}
 html:not([data-loader-state]),html:not([data-loader-state]) body{background:#0c0c0c!important}
-/* Stage the whole entrance before GSAP takes over, including the header and
-   illustration. Otherwise the final pose can flash before the first tween. */
 @media (prefers-reduced-motion:no-preference) {
   html[data-loader-motion="pending"] .main_nav,
   html[data-loader-motion="pending"] .v2-dark-hero :is(.v2-hero-scene,.v2-hero-copy,.orbit-facts,.agent-hero-facts,.v3-hero-actions,.agent-hero-actions){visibility:hidden}
 }
-/* A short internal reveal. The new hero is live behind the moving layer.
-   Direct visits and refreshes keep the separate numbered loader. */
 @view-transition{navigation:auto}
 ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-old(root){opacity:0}
@@ -34,11 +19,7 @@ html:not([data-loader-state]),html:not([data-loader-state]) body{background:#0c0
   }
   html[data-nav-wipe]::view-transition-old(root){opacity:1;z-index:1}
   html[data-nav-wipe="waiting"]::view-transition-old(root){animation:nectar-hold 2s linear both}
-  /* Only one layer paints the reveal. With a snapshot, keep the underlying
-     page live right up to the feathered edge. Otherwise use the dark cover. */
   html[data-nav-wipe]:active-view-transition::after{background:none}
-  /* GSAP drives the radius from the same frame as the hero. The CSS hold
-     keeps the snapshot alive and bounds cleanup if the ticker stops. */
   html[data-nav-wipe="opening"]{--nectar-reveal:nectar-fade .5s ease-out both}
   html[data-nav-ripple][data-nav-wipe="opening"]{
     --nectar-reveal:nectar-unveil 4s linear both;
@@ -46,11 +27,9 @@ html:not([data-loader-state]),html:not([data-loader-state]) body{background:#0c0
       transparent calc(var(--nectar-radius) - 14%),#000 var(--nectar-radius));
   }
   html[data-nav-ripple] body{--nectar-mask:none;--nectar-radius:0%}
-  /* Separate rules keep the cover working without view-transition selectors. */
   html[data-nav-wipe="opening"]::after{
     mask-image:var(--nectar-mask,none);animation:var(--nectar-reveal);
   }
-  /* The outgoing snapshot already carries the mask in a native transition. */
   html[data-nav-wipe="opening"]:active-view-transition::after{mask-image:none}
   html[data-nav-wipe="opening"]::view-transition-old(root){
     mask-image:var(--nectar-mask,none);animation:var(--nectar-reveal);
@@ -86,7 +65,7 @@ html:not([data-loader-state]),html:not([data-loader-state]) body{background:#0c0
   <meta name="theme-color" content="#0c0c0c">
   <link rel="preload" href="fonts/id-light.woff2?v=215d85a66c70" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/host-regular.woff2?v=7736b1b432c0" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/zevo-site.css?v=efcc12fbbb65">
+  <link rel="stylesheet" href="css/zevo-site.css?v=bbda2a2ce75f">
 
   <link href="images/favicon.png" rel="shortcut icon" type="image/x-icon">
   <link href="images/apple-touch-icon.png" rel="apple-touch-icon">
@@ -130,7 +109,7 @@ html:not([data-loader-state]),html:not([data-loader-state]) body{background:#0c0
 
   <noscript><style>body{opacity:1}.site-loader{display:none!important}.page_wrapper{visibility:visible!important}</style></noscript>
 
-  <script defer blocking="render" src="js/zevo-script.min.js?v=0023292bcfc8"></script>
+  <script defer blocking="render" src="js/zevo-script.min.js?v=b60710a5a47b"></script>
 </head>
 <body class="body" data-page="home" data-home-layout="orbit">
 <section class="site-loader" id="site-loader" role="dialog" aria-modal="true" aria-labelledby="loader-label" tabindex="-1">

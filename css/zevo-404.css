@@ -8,7 +8,6 @@
 @media(max-width:767px){.error-shell{padding:28px 24px 24px;gap:28px}.error-header>a{width:154px}.error-header{gap:16px}.error-header>span{max-width:none;text-align:right;font-size:10px;white-space:nowrap}.error-main{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:18px;padding:8px 0 24px}.error-art{order:-1;max-width:480px;align-self:center;width:calc(100% + 20px)}.error-copy h1{font-size:clamp(38px,10.2vw,56px);line-height:1.08;letter-spacing:-.05em;margin-bottom:18px}.error-copy>p{font-size:15px;max-width:31ch}.error-actions{margin-top:26px;gap:20px}.error-primary{min-width:160px;min-height:50px;padding:12px 24px;font-size:14px}.error-secondary{font-size:13px;gap:8px}.error-footer{align-items:flex-start;font-size:10px;gap:20px}.error-footer>p{max-width:23ch}.error-credit [role=tooltip]{font-size:10px}}
 @media(prefers-reduced-motion:reduce){[data-error-reveal]{animation:none;visibility:visible}.error-primary,.error-secondary svg{transition:none}}
 
-/* Shared label motion, without changing the approved recovery button sizes. */
 * { -webkit-tap-highlight-color:transparent; }
 .nav-clip { display:block; position:relative; flex:none; width:max-content; overflow:hidden; height:1.4em; line-height:1.4; }
 .nav-row { display:block; height:1.4em; white-space:pre; }
@@ -17,7 +16,6 @@
 .primary_btn:is(:hover,:focus-visible) .nav-glyph { transform:translateY(-100%); }
 .error-secondary [data-button-icon] { order:1; flex:none; }
 
-/* The mint page uses darker edges so the neon sweep remains readable. */
 .error-credit { display:inline-flex; align-items:center; min-height:40px; margin-left:auto; border-radius:4px; }
 .error-credit-label { display:inline-block; transition:color .18s ease; }
 .error-credit:is(:hover,:focus-visible) .error-credit-label { color:#008b5d; }
@@ -48,7 +46,6 @@
   .error-credit:is(:hover,:focus-visible) .error-credit-label { animation:none; background-position:50% 50%; }
 }
 
-/* Essential storage notice and its footer control. */
 .cookie-banner[hidden] { display:none!important; }
 .cookie-banner {
   position:fixed; z-index:24000; left:max(16px,env(safe-area-inset-left,0px)); bottom:calc(16px + env(safe-area-inset-bottom,0px));
@@ -98,7 +95,6 @@ body[data-page] .section.footer .menu_copyright_container { flex-wrap:wrap; colu
 @media(max-width:479px) { .cookie-banner { border-radius:22px; } }
 @media(prefers-reduced-motion:reduce) { .cookie-banner { animation:none; } .cookie-banner .cookie-action { transition:none; } }
 
-/* Soft secondary fills; hero secondary labels use the brand ink colour. */
 body[data-page] .primary_btn:is(.is-secondary,.v3-hero-discord,.agent-secondary,.brand-copy-button),
 .error-page .error-secondary {
   min-height:54px; border:0; border-radius:999px; background:#caf8e4; color:#087349;
@@ -120,11 +116,9 @@ body[data-page] .primary_btn:is(.v3-hero-discord,.agent-secondary):is(:hover,:fo
   .error-page .error-secondary { transition:none; }
 }
 
-/* Keep native scrolling available on every page and in nested panels. */
 * { scrollbar-width:none; }
 ::-webkit-scrollbar { display:none; width:0; height:0; }
 
-/* Keep a semantic main while preserving the existing FAQ/footer render parent. */
 .marketing-main { display:contents; }
 .site-skip-link { position:fixed; z-index:29000; top:12px; left:24px; max-width:calc(100vw - 48px); box-sizing:border-box; padding:12px 20px; border-radius:999px; background:#e6fff6; color:#0c0c0c; font:400 15px/1.4 Hostgrotesk,Arial,Helvetica,sans-serif; text-decoration:none; transform:translateY(calc(-100% - 24px)); }
 .site-skip-link:focus { transform:translateY(0); outline:2px solid #00df96; outline-offset:3px; }

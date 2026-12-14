@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
-<title>LTC</title><!-- Symbol source portions: MIT License
+<title>LTC</title>
+<metadata>MIT License
 
 Copyright (c) 2024 0xa3k5
 
@@ -19,8 +20,7 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE. -->
-<!-- Flat circular token: no perspective, bevel, embossing, shadow or filter. Source details: design/token-art-provenance.md. -->
+SOFTWARE.</metadata>
 <circle cx="128" cy="128" r="92" fill="#087a53" fill-opacity="1"/>
 <g fill="#effff7" transform="translate(128 128) scale(5.583333333333333) translate(-12.0 -12.0)"><path d="M5.73407 15.611L4.125 16.241L4.90094 13.125L6.52093 12.4725L8.86093 3H14.6325L12.9225 9.97501L14.509 9.33342L13.744 12.4165L12.1459 13.069L11.19 17.1429H19.875L18.8959 21H4.40593L5.73407 15.611Z" />
 </g>
